@@ -32,32 +32,12 @@ edcBuild {
 dependencies {
     implementation("org.eclipse.edc:core-spi:${edcVersion}")
     implementation(libs.jakarta.rsApi)
+    implementation(libs.okhttp)
+    implementation(libs.edc.lib.jersey.providers)
+    implementation(libs.edc.spi.http)
+
+    implementation(libs.edc.decentralized.claims.service)
+    implementation(libs.edc.spi.participant.context.single)
+
+    testImplementation(libs.edc.junit)
 }
-
-
-
-// plugins {
-//     id("java")
-//     id("application")
-// }
-
-// repositories { mavenCentral() }
-
-// val edcVersion = project.property("con-x-edcVersion") as String
-
-// dependencies {
-//     implementation("org.eclipse.edc:core-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:policy-engine-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:policy-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:participant-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:request-policy-context-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:catalog-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:contract-spi:${edcVersion}")
-//     implementation("org.eclipse.edc:verifiable-credentials-spi:${edcVersion}")
-
-//     testImplementation("org.eclipse.edc:junit:${edcVersion}") {
-//         exclude(group = "org.junit.jupiter")
-//         exclude(group = "org.junit.platform")
-//         exclude(group = "org.junit")
-//     }
-// }
