@@ -22,11 +22,19 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-fullnameOverride: "edc"
-nameOverride: "edc"
+# ---------------------------------------------------------------------------
+# PER-CONNECTOR values are intentionally left empty here. Set them in EACH
+# ArgoCD Application (GUI: Helm > Values), never in this shared file, otherwise
+# every instance collides on resource names / ingress hosts / identity:
+#   fullnameOverride, nameOverride   -> <connector-id>
+#   controlplane.fqdn, dataplane.fqdn-> unique hostnames
+#   participant.id, iatp.sts.oauth.token_url -> the connector's DID / wallet URL
+# ---------------------------------------------------------------------------
+fullnameOverride: ""
+nameOverride: ""
 
 participant:
-    id: did:web:wallet.int.construct-x.net:user
+    id: ""                                       # set per connector (the connector's DID)
 
 iatp:
     id: ""                                       # empty => inherits participant.id
@@ -35,7 +43,7 @@ iatp:
         - id: did:web:issuer.int.construct-x.net:issuer
     sts:
         oauth:
-            token_url: https://wallet.int.construct-x.net/api/sts/token
+            token_url: ""                        # set per connector (its wallet STS token URL)
             client:
                 id: ""                           # empty => inherits participant.id
                 secret_alias: usersecret
@@ -46,7 +54,7 @@ iatp:
 controlplane:
     hostname: controlplane
     # Single public URL for the control plane. The private ingress is auto-derived as internal-<fqdn>.
-    fqdn: edc-controlplane.services.construct-x.net
+    fqdn: ""   # set per connector (chart requires it -> render fails fast if unset)
     imagePullSecrets:
         - name: registry-creds
     env:
@@ -90,7 +98,7 @@ controlplane:
 dataplane:
     hostname: dataplane
     # Single public URL for the data plane. The private ingress is auto-derived as internal-<fqdn>.
-    fqdn: edc-dataplane.services.construct-x.net
+    fqdn: ""   # set per connector (chart requires it -> render fails fast if unset)
     imagePullSecrets:
         - name: registry-creds
     token:
