@@ -20,11 +20,11 @@
 ---
 {{ $vaultToken := index .Values "vault" "hashicorp" "token" -}}
 {{- $vaultUrl := tpl (index .Values  "vault" "hashicorp" "url") . -}}
-{{ $fullName := default "connector" .Values.nameOverride -}}
+{{ $fullName := include "txdc.fullname" . -}}
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: post-install-vault-setup
+  name: {{ $fullName }}-post-install-vault-setup
   labels:
     app.kubernetes.io/managed-by: {{ .Release.Service | quote }}
     app.kubernetes.io/instance: {{ .Release.Name | quote }}

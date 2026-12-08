@@ -21,7 +21,7 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: "controlplane-without-token-auth-test"
+  name: "{{ include "txdc.fullname" . }}-controlplane-without-token-auth-test"
   labels:
     {{- include "txdc.controlplane.labels" . | nindent 4 }}
   annotations:

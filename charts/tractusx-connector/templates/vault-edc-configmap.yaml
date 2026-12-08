@@ -18,7 +18,7 @@
   #  SPDX-License-Identifier: Apache-2.0
   #################################################################################
 ---
-{{ $fullName := default "connector" .Values.nameOverride -}}
+{{ $fullName := include "txdc.fullname" . -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
