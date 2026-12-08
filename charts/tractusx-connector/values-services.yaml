@@ -23,13 +23,20 @@
 # Declare variables to be passed into your templates.
 
 # ---------------------------------------------------------------------------
-# PER-CONNECTOR values are intentionally left empty here. Set them in EACH
-# ArgoCD Application (GUI: Helm > Values), never in this shared file, otherwise
-# every instance collides on resource names / ingress hosts / identity:
-#   fullnameOverride, nameOverride   -> <connector-id>
-#   controlplane.fqdn, dataplane.fqdn-> unique hostnames
-#   participant.id, iatp.sts.oauth.token_url -> the connector's DID / wallet URL
+# Construct-X multi-instance: a connector is defined by its ArgoCD *Release Name*
+# (= connector id). From that + baseDomain below, the chart derives resource names
+# and the control/data plane hostnames. iatp.id and iatp.sts.oauth.client.id inherit
+# participant.id automatically. Per ArgoCD Application you set ONLY:
+#   Release Name  (GUI field)                      -> the connector id
+#   participant.id                                 -> the connector's DID
+#   iatp.sts.oauth.token_url                       -> the connector's wallet STS URL
+#   postgresql.auth.password                       -> secret
+#   controlplane.endpoints.management.authKey      -> secret
+# Leave fullnameOverride/nameOverride/fqdn empty to use the derivation; set any
+# explicitly to override for a specific connector.
 # ---------------------------------------------------------------------------
+baseDomain: services.construct-x.net
+
 fullnameOverride: ""
 nameOverride: ""
 

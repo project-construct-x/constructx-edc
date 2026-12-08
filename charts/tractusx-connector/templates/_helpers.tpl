@@ -32,15 +32,49 @@ If release name contains chart name it will be used as a full name.
 {{- define "txdc.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
-{{- else }}
-{{- $name := default .Chart.Name .Values.nameOverride }}
+{{- else if .Values.nameOverride }}
+{{- $name := .Values.nameOverride }}
 {{- if contains $name .Release.Name }}
 {{- .Release.Name | trunc 63 | trimSuffix "-" }}
 {{- else }}
 {{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" }}
 {{- end }}
+{{- else }}
+{{- /* Construct-X: with no override, the release name (= connector id) IS the full name. */}}
+{{- .Release.Name | trunc 63 | trimSuffix "-" }}
 {{- end }}
 {{- end }}
+
+{{/*
+Construct-X per-connector derivations. Deploy a connector by supplying only the release
+name (= connector id) + a chart-wide `baseDomain`, instead of spelling out every hostname/URL.
+An explicit value in .Values always wins, so any of these can still be overridden per app.
+*/}}
+{{- define "txdc.connectorId" -}}
+{{- default .Release.Name .Values.nameOverride -}}
+{{- end -}}
+
+{{- define "txdc.baseDomain" -}}
+{{- required "Set 'baseDomain' (e.g. services.construct-x.net) to derive connector hostnames/URLs" .Values.baseDomain -}}
+{{- end -}}
+
+{{- /* control plane public hostname; explicit controlplane.fqdn wins (baseDomain only needed when deriving) */ -}}
+{{- define "txdc.controlplaneFqdn" -}}
+{{- if .Values.controlplane.fqdn -}}
+{{- .Values.controlplane.fqdn -}}
+{{- else -}}
+{{- printf "%s-cp.%s" (include "txdc.connectorId" .) (include "txdc.baseDomain" .) -}}
+{{- end -}}
+{{- end -}}
+
+{{- /* data plane public hostname; explicit dataplane.fqdn wins */ -}}
+{{- define "txdc.dataplaneFqdn" -}}
+{{- if .Values.dataplane.fqdn -}}
+{{- .Values.dataplane.fqdn -}}
+{{- else -}}
+{{- printf "%s-dp.%s" (include "txdc.connectorId" .) (include "txdc.baseDomain" .) -}}
+{{- end -}}
+{{- end -}}
 
 {{/*
 Create chart name and version as used by the chart label.

@@ -31,7 +31,7 @@
 {{- /* Derive a unique hostname from the single controlplane.fqdn: first ingress = fqdn, the rest are prefixed "internal-". A per-ingress hostname still overrides. */}}
 {{- $hostname := $ingress.hostname }}
 {{- if not $hostname }}
-{{- $hostname = $.Values.controlplane.fqdn | required "Set controlplane.fqdn (or a per-ingress hostname)" }}
+{{- $hostname = include "txdc.controlplaneFqdn" $ }}
 {{- if eq $i 1 }}{{- $hostname = printf "internal-%s" $hostname }}{{- else if gt $i 1 }}{{- $hostname = printf "internal%d-%s" $i $hostname }}{{- end }}
 {{- end }}
 {{- $controlIngressName := printf "%s-controlplane-%s" $fullName $hostname }}

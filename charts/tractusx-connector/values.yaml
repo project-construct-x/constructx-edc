@@ -31,6 +31,13 @@ install:
 fullnameOverride: ""
 nameOverride: ""
 
+# -- Construct-X: DNS suffix used to derive per-connector hostnames/URLs when the
+# explicit controlplane.fqdn / dataplane.fqdn / iatp.sts.oauth.token_url are left empty.
+# Derivations (from the release name = connector id): controlplane -> <id>-cp.<baseDomain>,
+# dataplane -> <id>-dp.<baseDomain>, STS token URL -> https://<wallet>.<baseDomain>/api/sts/token
+# where <wallet> = <id> with "-connector-" replaced by "-wallet-".
+baseDomain: ""
+
 # -- Existing image pull secret to use to [obtain the container image from private registries](https://kubernetes.io/docs/concepts/containers/images/#using-a-private-registry)
 imagePullSecrets: []
 # -- Add some custom labels
@@ -40,8 +47,8 @@ participant:
     id: "did:web:wallet.int.construct-x.net:user"
 
 iatp:
-    # -- Decentralized IDentifier (DID) of the connector
-    id: "did:web:wallet.int.construct-x.net:user"
+    # -- Decentralized IDentifier (DID) of the connector. Empty => inherits participant.id
+    id: ""
     # -- ID of the trusted issuer that is used for SI token validation (maps to EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID)
     trustedIssuerId: "did:web:issuer.int.construct-x.net:issuer"
     # -- Configures the trusted issuers for this runtime. If no supportedTypes are specified, the value defaults to "*" for that issuer
@@ -58,8 +65,8 @@ iatp:
             # -- URL where connectors can request OAuth2 access tokens for DIV access
             token_url: "https://change-me"
             client:
-                # -- Client ID for requesting OAuth2 access token for DIV access
-                id: "did:web:wallet.int.construct-x.net:user"
+                # -- Client ID for requesting OAuth2 access token for DIV access. Empty => inherits participant.id
+                id: ""
                 # -- Alias under which the client secret is stored in the vault for requesting OAuth2 access token for DIV access
                 secret_alias: "usersecret"
     didService:
