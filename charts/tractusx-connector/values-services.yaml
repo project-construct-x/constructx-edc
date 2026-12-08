@@ -45,9 +45,9 @@ participant:
 
 iatp:
     id: ""                                       # empty => inherits participant.id
-    trustedIssuerId: did:web:issuer.int.construct-x.net:issuer
+    trustedIssuerId: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
     trustedIssuers:
-        - id: did:web:issuer.int.construct-x.net:issuer
+        - id: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
     sts:
         oauth:
             token_url: ""                        # set per connector (its wallet STS token URL)
@@ -114,7 +114,7 @@ dataplane:
         verifier:
             publickey_alias: prov_pub
     env:
-        EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID: did:web:issuer.int.construct-x.net:issuer
+        EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
         EDC_IAM_STS_OAUTH_CLIENT_SECRET_ALIAS: usersecret
 
     ingresses:

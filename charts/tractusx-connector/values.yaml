@@ -50,7 +50,7 @@ iatp:
     # -- Decentralized IDentifier (DID) of the connector. Empty => inherits participant.id
     id: ""
     # -- ID of the trusted issuer that is used for SI token validation (maps to EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID)
-    trustedIssuerId: "did:web:issuer.int.construct-x.net:issuer"
+    trustedIssuerId: "did:web:issuer.prod.construct-x.net:con-x-issuer-prod"
     # -- Configures the trusted issuers for this runtime. If no supportedTypes are specified, the value defaults to "*" for that issuer
     trustedIssuers: []
     # - id: "did:web:example1.com"
@@ -137,7 +137,7 @@ controlplane:
         # -- [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) to use
         pullPolicy: IfNotPresent
         # -- Overrides the image tag whose default is the chart appVersion
-        tag: "latest"
+        tag: "0.18.2-1"
     # -- Configure ghcr credentials to pull the control plane image
     imagePullSecrets:
         - name: registry-creds
@@ -434,7 +434,7 @@ dataplane:
         # -- [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) to use
         pullPolicy: IfNotPresent
         # -- Overrides the image tag whose default is the chart appVersion
-        tag: "latest"
+        tag: "0.18.2-1"
     # -- Configure ghcr credentials to pull the control plane image
     imagePullSecrets:
         - name: registry-creds
@@ -589,7 +589,7 @@ dataplane:
         EDC_DATA_PLANE_SELF_UNREGISTRATION: true
         EDC_IAM_CREDENTIAL_REVOCATION_MIMETYPE: application/json
         # EDC_IAM_ISSUER_ID is derived from iatp.id (which defaults to participant.id) — do not set it here.
-        EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID: did:web:issuer-wallet.staging.construct-x.net:issuer
+        EDC_IAM_TRUSTED-ISSUER_EXAMPLE_ID: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
         EDC_IAM_STS_OAUTH_CLIENT_SECRET_ALIAS: usersecret
 
     # -- "valueFrom" environment variable references that will be added to deployment pods. Name is templated.
