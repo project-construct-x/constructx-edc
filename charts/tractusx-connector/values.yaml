@@ -44,7 +44,7 @@ imagePullSecrets: []
 customLabels: {}
 
 participant:
-    id: "did:web:wallet.int.construct-x.net:user"
+    id: ""
 
 iatp:
     # -- Decentralized IDentifier (DID) of the connector. Empty => inherits participant.id
