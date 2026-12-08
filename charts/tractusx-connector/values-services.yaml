@@ -37,33 +37,17 @@
 # ---------------------------------------------------------------------------
 baseDomain: services.construct-x.net
 
-fullnameOverride: ""
-nameOverride: ""
-
-participant:
-    id: ""                                       # set per connector (the connector's DID)
-
 iatp:
-    id: ""                                       # empty => inherits participant.id
-    trustedIssuerId: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
+    # Only the trusted-issuer list differs from the base chart defaults; participant.id,
+    # iatp.id, client.id, secret_alias and selfRegistration.id all inherit base/participant.id.
     trustedIssuers:
         - id: did:web:issuer.prod.construct-x.net:con-x-issuer-prod
     sts:
         oauth:
             token_url: ""                        # set per connector (its wallet STS token URL)
-            client:
-                id: ""                           # empty => inherits participant.id
-                secret_alias: usersecret
-    didService:
-        selfRegistration:
-            id: ""                               # empty => inherits participant.id
 
 controlplane:
     hostname: controlplane
-    # Single public URL for the control plane. The private ingress is auto-derived as internal-<fqdn>.
-    fqdn: ""   # set per connector (chart requires it -> render fails fast if unset)
-    imagePullSecrets:
-        - name: registry-creds
     env:
         EDC_IAM_STS_OAUTH_CLIENT_SECRET_ALIAS: usersecret
         TX_EDC_IAM_IATP_DEFAULT-SCOPES_TEST_ALIAS: org.eclipse.dspace.dcp.vc.type
@@ -104,10 +88,6 @@ controlplane:
 
 dataplane:
     hostname: dataplane
-    # Single public URL for the data plane. The private ingress is auto-derived as internal-<fqdn>.
-    fqdn: ""   # set per connector (chart requires it -> render fails fast if unset)
-    imagePullSecrets:
-        - name: registry-creds
     token:
         signer:
             privatekey_alias: prov_priv
